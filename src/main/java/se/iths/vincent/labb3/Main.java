@@ -4,19 +4,24 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import se.iths.vincent.labb3.model.Person;
+import se.iths.vincent.labb3.model.Task;
 import se.iths.vincent.labb3.model.repository.PersonRepository;
+import se.iths.vincent.labb3.model.repository.TaskRepository;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 
 @SpringBootApplication
 public class Main implements CommandLineRunner {
 
     PersonRepository personRepository;
+    TaskRepository taskRepository;
     IOHandler ioHandler;
 
-    public Main(PersonRepository personRepository) {
+    public Main(PersonRepository personRepository, TaskRepository taskRepository) {
         this.personRepository = personRepository;
+        this.taskRepository = taskRepository;
         ioHandler = new IOHandler();
     }
 
@@ -31,7 +36,8 @@ public class Main implements CommandLineRunner {
             ioHandler.print("""
                 1. Create new person
                 2. List all persons
-                3. Exit application
+                3. Add a task to a person
+                4. Exit application
                 """);
             String choice = ioHandler.prompt("Which choice? ");
 
@@ -62,6 +68,24 @@ public class Main implements CommandLineRunner {
 
                 }
                 case "3" -> {
+                    String personIdInput = ioHandler.prompt("Enter id of person: ");
+                    String taskTitle = ioHandler.prompt("Enter title of task: ");
+
+                    Integer personId = Integer.parseInt(personIdInput);
+
+                    Task task = new Task(taskTitle);
+
+                    Optional<Person> person = personRepository.findById(personId);
+
+                    if (person.isPresent()) {
+                        task.setPerson(person.get());
+                        taskRepository.save(task);
+                    }
+                    else {
+                        ioHandler.print("Could not find person");
+                    }
+                }
+                case "4" -> {
                     quit = true;
                     ioHandler.print("Quitting application...");
                 }
