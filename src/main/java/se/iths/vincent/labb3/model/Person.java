@@ -2,8 +2,12 @@ package se.iths.vincent.labb3.model;
 
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 public class Person {
@@ -11,12 +15,25 @@ public class Person {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "person_id")
+    @Getter
     private Integer id;
 
+    @Column(nullable = false, length = 20)
+    @Getter
     private String firstName;
+
+    @Column(nullable = false, length = 20)
+    @Getter
     private String lastName;
+
+    @Getter
     private LocalDate dob;
+
+    @Getter
     private Double income;
+
+    @OneToMany(mappedBy = "person", cascade = CascadeType.PERSIST)
+    private List<Task> tasks = new ArrayList<>();
 
     protected Person() {}
 
@@ -26,27 +43,6 @@ public class Person {
         this.dob = dob;
         this.income = income;
     }
-
-    public Integer getId() {
-        return id;
-    }
-
-    public String getFirstName() {
-        return firstName;
-    }
-
-    public String getLastName() {
-        return lastName;
-    }
-
-    public LocalDate getDob() {
-        return dob;
-    }
-
-    public Double getIncome() {
-        return income;
-    }
-
     @Override
     public String toString() {
         return "["+id+"]" + " - "
