@@ -3,7 +3,6 @@ package se.iths.vincent.labb3.model;
 
 import jakarta.persistence.*;
 import lombok.Getter;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -50,4 +49,10 @@ public class Person {
                 + ", Born: " + dob
                 + ", Income: " + income;
     }
+
+
+/*    public void addTask(Task task) {
+        tasks.add(task);
+        task.setPerson(this);
+    }*/
 }
