@@ -107,12 +107,11 @@ public class Main implements CommandLineRunner {
                         else {
                             ioHandler.println("N/A");
                         }
-
-                        ioHandler.prompt("Press enter to continue");
                     }
                     else {
                         ioHandler.println("Could not find person");
                     }
+                    ioHandler.prompt("Press enter to continue");
                 }
                 case "5" -> {
                     String personIdInput = ioHandler.prompt("Enter person id: ");
@@ -120,11 +119,11 @@ public class Main implements CommandLineRunner {
                     Optional<Person> person = personRepository.findById(personId);
 
                     if (person.isPresent()) {
-                        String confirmation = ioHandler.prompt("Are you sure you want to delete the person "
-                                + person.get().getFirstName() + " " + person.get().getLastName() + " (Y/N)? ");
+                        String confirmation = ioHandler.prompt("Are you sure you want to delete the person \""
+                                + person.get().getFirstName() + " " + person.get().getLastName() + "\" (Y/N)? ");
                         if (confirmation.equalsIgnoreCase("y") || confirmation.equalsIgnoreCase("yes") ) {
                             personRepository.delete(person.get());
-                            ioHandler.println("Successfully deleted person" + person.get().getFirstName() + " " + person.get().getLastName());
+                            ioHandler.println("Successfully deleted person \"" + person.get().getFirstName() + " " + person.get().getLastName() + "\"");
                         }
                         else {
                             ioHandler.println("Cancelled");
