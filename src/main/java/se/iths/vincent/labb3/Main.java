@@ -120,10 +120,11 @@ public class Main implements CommandLineRunner {
                     Optional<Person> person = personRepository.findById(personId);
 
                     if (person.isPresent()) {
-                        String confirmation = ioHandler.prompt("Are you sure you want to delete the person with ID " + person.get().getId() + " (Y/N)?");
+                        String confirmation = ioHandler.prompt("Are you sure you want to delete the person "
+                                + person.get().getFirstName() + " " + person.get().getLastName() + " (Y/N)? ");
                         if (confirmation.equalsIgnoreCase("y") || confirmation.equalsIgnoreCase("yes") ) {
                             personRepository.delete(person.get());
-                            ioHandler.println("Successfully deleted person");
+                            ioHandler.println("Successfully deleted person" + person.get().getFirstName() + " " + person.get().getLastName());
                         }
                         else {
                             ioHandler.println("Cancelled");
