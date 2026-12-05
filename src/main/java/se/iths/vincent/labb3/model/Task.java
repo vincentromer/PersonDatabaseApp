@@ -1,6 +1,8 @@
 package se.iths.vincent.labb3.model;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 @Entity
 public class Task {
@@ -8,8 +10,10 @@ public class Task {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
+    @Getter
     private String title;
 
+    @Setter
     @ManyToOne(optional = false)
     @JoinColumn(name = "person_id")
     private Person person;
@@ -20,9 +24,5 @@ public class Task {
         this.title = title;
     }
 
-
-    public void setPerson(Person person) {
-        this.person = person;
-    }
 
 }
