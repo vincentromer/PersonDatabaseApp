@@ -2,8 +2,8 @@ package se.iths.vincent.labb3;
 
 public class IOHandler {
 
-    public void print(String message) {
-        IO.println(message);
+    public void println(String text) {
+        IO.println(text);
     }
 
     public String prompt(String prompt) {

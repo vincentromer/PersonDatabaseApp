@@ -31,7 +31,8 @@ public class Person {
     @Getter
     private Double income;
 
-    @OneToMany(mappedBy = "person", cascade = CascadeType.PERSIST)
+    @OneToMany(mappedBy = "person", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @Getter
     private List<Task> tasks = new ArrayList<>();
 
     protected Person() {}

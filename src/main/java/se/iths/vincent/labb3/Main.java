@@ -33,11 +33,13 @@ public class Main implements CommandLineRunner {
     public void run(String... args) throws Exception {
         boolean quit = false;
         while (!quit) {
-            ioHandler.print("""
+            ioHandler.println("""
                 1. Create new person
                 2. List all persons
                 3. Add a task to a person
-                4. Exit application
+                4. Show info about a person
+                5. Remove a person
+                6. Exit application
                 """);
             String choice = ioHandler.prompt("Which choice? ");
 
@@ -56,15 +58,15 @@ public class Main implements CommandLineRunner {
                     person = new Person(firstName, lastName, dob, income);
                     personRepository.save(person);
 
-                    ioHandler.print("Successfully saved new person");
+                    ioHandler.println("Successfully saved new person");
                 }
                 case "2" -> {
                     List<Person> personList = personRepository.findAll();
                     for (Person person : personList) {
-                        ioHandler.print(person.toString());
+                        ioHandler.println(person.toString());
                     }
                     ioHandler.prompt("\nPress enter to continue");
-                    ioHandler.print("");
+                    ioHandler.println("");
 
                 }
                 case "3" -> {
@@ -80,16 +82,60 @@ public class Main implements CommandLineRunner {
                     if (person.isPresent()) {
                         task.setPerson(person.get());
                         taskRepository.save(task);
+                        ioHandler.println("Successfully added task to person");
                     }
                     else {
-                        ioHandler.print("Could not find person");
+                        ioHandler.println("Could not find person");
                     }
                 }
                 case "4" -> {
-                    quit = true;
-                    ioHandler.print("Quitting application...");
+                    String personIdInput = ioHandler.prompt("Enter person id: ");
+                    Integer personId = Integer.parseInt(personIdInput);
+                    Optional<Person> person = personRepository.findById(personId);
+
+                    if (person.isPresent()) {
+                        List<Task> tasks = person.get().getTasks();
+                        String personInfo = person.get().toString();
+
+                        ioHandler.println(personInfo);
+                        ioHandler.println("--TASKS--");
+                        if (!tasks.isEmpty()) {
+                            for (Task task : tasks) {
+                                ioHandler.println("* " + task.getTitle());
+                            }
+                        }
+                        else {
+                            ioHandler.println("N/A");
+                        }
+
+                        ioHandler.prompt("Press enter to continue");
+                    }
+                    else {
+                        ioHandler.println("Could not find person");
+                    }
                 }
-                default -> ioHandler.print("Please enter a valid choice");
+                case "5" -> {
+                    String personIdInput = ioHandler.prompt("Enter person id: ");
+                    Integer personId = Integer.parseInt(personIdInput);
+                    Optional<Person> person = personRepository.findById(personId);
+
+                    if (person.isPresent()) {
+                        String confirmation = ioHandler.prompt("Are you sure you want to delete the person with ID " + person.get().getId() + " (Y/N)?");
+                        if (confirmation.equalsIgnoreCase("y") || confirmation.equalsIgnoreCase("yes") ) {
+                            personRepository.delete(person.get());
+                            ioHandler.println("Successfully deleted person");
+                        }
+                        else {
+                            ioHandler.println("Cancelled");
+                        }
+                    }
+                    ioHandler.prompt("Press enter to continue");
+                }
+                case "6" -> {
+                    quit = true;
+                    ioHandler.println("Quitting application...");
+                }
+                default -> ioHandler.println("Please enter a valid choice");
            }
 
         }
