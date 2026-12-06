@@ -7,7 +7,7 @@ public class IOHandler {
     }
 
     public String prompt(String prompt) {
-        return IO.readln(prompt);
+        return IO.readln(prompt).trim();
     }
 
 }
