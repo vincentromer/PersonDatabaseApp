@@ -6,7 +6,6 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import se.iths.vincent.labb3.model.Person;
 import se.iths.vincent.labb3.model.Task;
 import se.iths.vincent.labb3.model.repository.PersonRepository;
-import se.iths.vincent.labb3.model.repository.TaskRepository;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -16,12 +15,10 @@ import java.util.Optional;
 public class Main implements CommandLineRunner {
 
     PersonRepository personRepository;
-    TaskRepository taskRepository;
     IOHandler ioHandler;
 
-    public Main(PersonRepository personRepository, TaskRepository taskRepository) {
+    public Main(PersonRepository personRepository) {
         this.personRepository = personRepository;
-        this.taskRepository = taskRepository;
         ioHandler = new IOHandler();
     }
 
@@ -77,11 +74,11 @@ public class Main implements CommandLineRunner {
 
                     Task task = new Task(taskTitle);
 
-                    Optional<Person> person = personRepository.findById(personId);
+                    Optional<Person> person = personRepository.findPersonWithTasks(personId);
 
                     if (person.isPresent()) {
-                        task.setPerson(person.get());
-                        taskRepository.save(task);
+                        person.get().addTask(task);
+                        personRepository.save(person.get());
                         ioHandler.println("Successfully added task to person");
                     }
                     else {
@@ -91,7 +88,7 @@ public class Main implements CommandLineRunner {
                 case "4" -> {
                     String personIdInput = ioHandler.prompt("Enter person id: ");
                     Integer personId = Integer.parseInt(personIdInput);
-                    Optional<Person> person = personRepository.findById(personId);
+                    Optional<Person> person = personRepository.findPersonWithTasks(personId);
 
                     if (person.isPresent()) {
                         List<Task> tasks = person.get().getTasks();

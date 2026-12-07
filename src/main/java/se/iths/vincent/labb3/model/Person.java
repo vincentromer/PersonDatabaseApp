@@ -31,7 +31,7 @@ public class Person {
     @Getter
     private Double income;
 
-    @OneToMany(mappedBy = "person", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @OneToMany(mappedBy = "person", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     @Getter
     private List<Task> tasks = new ArrayList<>();
 
@@ -51,9 +51,8 @@ public class Person {
                 + ", Income: " + income;
     }
 
-
-/*    public void addTask(Task task) {
+    public void addTask(Task task) {
         tasks.add(task);
         task.setPerson(this);
-    }*/
+    }
 }
