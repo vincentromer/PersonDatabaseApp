@@ -58,7 +58,7 @@ public class Main implements CommandLineRunner {
                     person = new Person(firstName, lastName, dob, income);
                     personRepository.save(person);
 
-                    ioHandler.println("Successfully saved new person");
+                    ioHandler.println("Successfully saved new person \"" + person.getFirstName() + " " + person.getLastName() + "\"");
                 }
                 case "2" -> {
                     List<Person> personList = personRepository.findAll();
