@@ -22,7 +22,7 @@ public class Main implements CommandLineRunner {
         ioHandler = new IOHandler();
     }
 
-    public static void main(String[] args) {
+    static void main(String[] args) {
         SpringApplication.run(Main.class, args);
     }
 
