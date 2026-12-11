@@ -14,8 +14,8 @@ import java.util.Optional;
 @SpringBootApplication
 public class Main implements CommandLineRunner {
 
-    PersonRepository personRepository;
-    IOHandler ioHandler;
+    private final PersonRepository personRepository;
+    private final IOHandler ioHandler;
 
     public Main(PersonRepository personRepository) {
         this.personRepository = personRepository;
